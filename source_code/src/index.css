@@ -1,0 +1,203 @@
+/* ============================
+   Design System - デジタルサポート
+   ============================ */
+
+:root {
+  /* === Colors === */
+  --color-white: #FFFFFF;
+  --color-bg-alt: #FDF6F8;
+  --color-bg-soft: #FAF0F2;
+
+  --color-silver-pink: #C4A6AB;
+  --color-pink-gold: #D4A89A;
+  --color-light-silver-pink: #E8D5D8;
+  --color-soft-rose: #F5E6EA;
+  --color-powder-pink: #FAF0F2;
+
+  --color-text-heading: #2D2D2D;
+  --color-text-body: #555555;
+  --color-text-muted: #888888;
+
+  --color-cta-start: #C4917B;
+  --color-cta-end: #C4A6AB;
+  --color-cta-hover-start: #B07D6A;
+  --color-cta-hover-end: #B0949A;
+
+  /* === Typography === */
+  --font-main: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-accent: 'Inter', 'Noto Sans JP', sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.25rem;
+
+  /* === Spacing === */
+  --section-padding: 100px 0;
+  --container-max: 1100px;
+  --container-padding: 0 24px;
+
+  /* === Transitions === */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* === Border Radius === */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 50%;
+
+  /* === Shadows === */
+  --shadow-sm: 0 2px 8px rgba(196, 166, 171, 0.08);
+  --shadow-md: 0 4px 20px rgba(196, 166, 171, 0.12);
+  --shadow-lg: 0 8px 40px rgba(196, 166, 171, 0.16);
+  --shadow-card: 0 2px 16px rgba(196, 166, 171, 0.10);
+  --shadow-card-hover: 0 8px 32px rgba(196, 166, 171, 0.20);
+}
+
+/* === Reset === */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--text-base);
+  line-height: 1.85;
+  color: var(--color-text-body);
+  background-color: var(--color-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* === Container === */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--container-padding);
+}
+
+/* === Section === */
+.section {
+  padding: var(--section-padding);
+}
+
+.section-title {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--color-text-heading);
+  text-align: center;
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+
+.section-subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-silver-pink);
+  text-align: center;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+  font-family: var(--font-accent);
+}
+
+.section-description {
+  font-size: var(--text-base);
+  color: var(--color-text-body);
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 60px;
+  line-height: 1.9;
+}
+
+/* === Divider === */
+.section-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(to right, var(--color-pink-gold), var(--color-silver-pink));
+  margin: 16px auto 24px;
+  border-radius: 2px;
+}
+
+/* === Scroll Animation === */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-delay-1 { transition-delay: 0.1s; }
+.fade-in-delay-2 { transition-delay: 0.2s; }
+.fade-in-delay-3 { transition-delay: 0.3s; }
+.fade-in-delay-4 { transition-delay: 0.4s; }
+
+/* === Responsive === */
+@media (max-width: 767px) {
+  :root {
+    --section-padding: 64px 0;
+    --text-4xl: 2rem;
+    --text-3xl: 1.75rem;
+    --text-2xl: 1.5rem;
+  }
+
+  .section-description {
+    margin-bottom: 40px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --text-4xl: 2.5rem;
+    --text-3xl: 2rem;
+  }
+}
